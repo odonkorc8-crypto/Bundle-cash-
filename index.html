@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087443">
+<title>BundleCash Ghana</title>
+<style>
+:root{--green:#087443;--dark:#064e2d;--mint:#e8f7ee;--ink:#14251b;--muted:#66756b;--line:#e2ebe5}
+*{box-sizing:border-box}body{margin:0;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f5faf6;color:var(--ink)}
+.wrap{max-width:720px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}
+.brand{font-size:22px;font-weight:850;color:var(--green);letter-spacing:-.5px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:var(--muted)}
+.pill{background:#e3f4e9;color:var(--green);padding:8px 12px;border-radius:30px;font-size:12px;font-weight:700}
+.hero{background:linear-gradient(130deg,#087443,#0b9959);color:white;padding:24px;border-radius:22px;box-shadow:0 12px 25px #08744320}
+.hero p{margin:0 0 8px;color:#d6f7e3}.hero h1{font-size:28px;margin:0 0 10px;line-height:1.15}.hero span{font-size:13px;color:#dcf9e7}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 4px 14px #173e2410}
+.heading{font-weight:800;margin:0 0 12px;font-size:16px}.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.net{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 5px;font-weight:750;cursor:pointer}.net.active{background:var(--mint);border:2px solid var(--green);color:var(--green)}
+.bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.bundle{border:1px solid var(--line);border-radius:14px;padding:13px 9px;cursor:pointer;background:#fff}.bundle.active{border:2px solid var(--green);background:#f1fbf5}.bundle strong{display:block;font-size:18px}.bundle small{color:var(--muted)}.bundle b{display:block;margin-top:8px;color:var(--green)}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}input,select{width:100%;padding:13px;border:1px solid #d6e2da;border-radius:12px;font:inherit;background:white}
+.summary{background:#f2faf5;border-radius:13px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-top:15px}.sumprice{font-size:25px;font-weight:850;color:var(--green)}
+button.primary{width:100%;margin-top:15px;background:var(--green);border:0;color:white;border-radius:13px;padding:15px;font-weight:800;font-size:16px;cursor:pointer}button.primary:active{transform:scale(.99)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.status{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff5dd;color:#795100;font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:420px){.wrap{padding:12px}.hero h1{font-size:24px}.card{padding:15px}.bundle{padding:10px 7px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">BundleCash Ghana<small>DATA BUNDLES • EASY BUY</small></div><div class="pill">GH₵ • Ghana</div></header>
+<section class="hero"><p>Welcome to BundleCash</p><h1>Stay connected.<br>Spend smarter.</h1><span>Choose a network and bundle to begin.</span></section>
+<section class="card"><h2 class="heading">1. Choose your network</h2><div class="nets">
+<button class="net active" data-net="MTN">🟡 MTN</button><button class="net" data-net="Telecel">🔴 Telecel</button><button class="net" data-net="AT">🔵 AT</button>
+</div><h2 class="heading" style="margin-top:20px">2. Select a data bundle</h2><div class="bundles" id="bundles"></div>
+<label for="phone">Recipient phone number</label><input id="phone" type="tel" inputmode="numeric" placeholder="e.g. 0241234567" maxlength="10">
+<label for="payment">Payment method</label><select id="payment"><option>Mobile Money (MoMo)</option><option>Pay with cash (admin assisted)</option></select>
+<div class="summary"><div><small style="color:#66756b">Your order total</small><div id="summary">MTN • 1GB</div></div><div class="sumprice" id="price">GH₵ 6.50</div></div>
+<button class="primary" id="buy">Continue</button><div class="status" id="status"></div>
+<p class="note">Prototype: prices are sample values. No payment is collected and no data is delivered yet. Live sales require a verified reseller/API partner and a payment provider.</p>
+</section>
+<section class="card"><h2 class="heading">Why BundleCash?</h2><p style="margin:0;color:#66756b;line-height:1.6">Simple bundle selection, clear pricing, and convenient ordering. We’re preparing secure payments and automatic delivery.</p></section>
+<footer>© BundleCash Ghana • Prototype v0.1</footer></main>
+<script>
+const catalog={MTN:[["1GB",6.50],["2GB",12],["5GB",28]],Telecel:[["1GB",7],["2GB",13],["5GB",30]],AT:[["1GB",5.50],["2GB",10],["5GB",24]]};
+let network="MTN",bundle="1GB";
+const $=id=>document.getElementById(id);
+function render(){ $("bundles").innerHTML=catalog[network].map(([gb,cost])=>`<button class="bundle ${bundle===gb?'active':''}" data-gb="${gb}"><strong>${gb}</strong><small>Data bundle</small><b>GH₵ ${cost.toFixed(2)}</b></button>`).join("");let p=catalog[network].find(x=>x[0]===bundle)[1];$("summary").textContent=network+" • "+bundle;$("price").textContent="GH₵ "+p.toFixed(2);}
+document.querySelectorAll(".net").forEach(btn=>btn.addEventListener("click",()=>{network=btn.dataset.net;document.querySelectorAll(".net").forEach(x=>x.classList.toggle("active",x===btn));render()}));
+$("bundles").addEventListener("click",e=>{let b=e.target.closest("[data-gb]");if(b){bundle=b.dataset.gb;render()}});
+$("buy").addEventListener("click",()=>{let phone=$("phone").value.trim();let status=$("status");status.style.display="block";if(!/^0\d{9}$/.test(phone)){status.textContent="Please enter a valid 10-digit Ghana phone number.";status.style.background="#fff0f0";status.style.color="#8a2222";return;}status.textContent=`Demo order ready: ${network} ${bundle} for ${phone}. Payment and delivery are not connected in this prototype.`;status.style.background="#fff5dd";status.style.color="#795100";});
+render();
+</script></body></html>
